@@ -9,6 +9,7 @@ type Msg = { role: "user" | "assistant"; content: string; model?: string };
 const SUGGESTIONS = [
   "Who is Thaddeus and what does he do?",
   "What projects has he built?",
+  "What has he achieved on GitHub?",
   "Tell me about his partnerships",
   "Why hire Thaddeus?",
 ];

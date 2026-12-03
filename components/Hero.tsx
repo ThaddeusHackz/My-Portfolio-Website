@@ -19,12 +19,12 @@ export default function Hero({ content }: { content: SiteContent }) {
     return () => window.removeEventListener("mousemove", onMove);
   }, []);
 
-  const stats = [
-    { k: "06+", v: "Production projects" },
-    { k: "02", v: "International partners" },
-    { k: "AI", v: "Autonomous agents shipped" },
-    { k: "2026", v: "Actively shipping" },
-  ];
+  // "value | label" per line, editable in the admin panel.
+  const stats = (content.heroStats || "")
+    .split("\n")
+    .map((line) => line.split("|").map((part) => part.trim()))
+    .filter((parts): parts is [string, string] => parts.length >= 2 && Boolean(parts[0]) && Boolean(parts[1]))
+    .map(([k, v]) => ({ k, v }));
 
   return (
     <section
@@ -128,21 +128,23 @@ export default function Hero({ content }: { content: SiteContent }) {
           {content.heroStatus}
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-4"
-        >
-          {stats.map((s) => (
-            <div key={s.v} className="bg-[#0a0a0c] p-5">
-              <p className="font-display text-3xl font-bold text-white">{s.k}</p>
-              <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-[#6b6b74]">
-                {s.v}
-              </p>
-            </div>
-          ))}
-        </motion.div>
+        {stats.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
+            className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-4"
+          >
+            {stats.map((s) => (
+              <div key={`${s.k}-${s.v}`} className="bg-[#0a0a0c] p-5">
+                <p className="font-display text-3xl font-bold text-white">{s.k}</p>
+                <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-[#6b6b74]">
+                  {s.v}
+                </p>
+              </div>
+            ))}
+          </motion.div>
+        )}
       </div>
 
       <a

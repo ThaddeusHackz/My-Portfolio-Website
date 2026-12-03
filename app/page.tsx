@@ -7,6 +7,7 @@ import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
 import Partnerships from "@/components/Partnerships";
+import Achievements from "@/components/Achievements";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
@@ -30,6 +31,12 @@ export default function Home() {
         <Projects projects={db.projects} title={db.content.projectsTitle} body={db.content.projectsBody} />
         <Skills skills={db.skills} title={db.content.skillsTitle} body={db.content.skillsBody} />
         <Partnerships />
+        <Achievements
+          achievements={db.achievements}
+          title={db.content.achievementsTitle}
+          body={db.content.achievementsBody}
+          github={db.content.github}
+        />
         <Contact content={db.content} />
       </main>
       <Footer content={db.content} />
