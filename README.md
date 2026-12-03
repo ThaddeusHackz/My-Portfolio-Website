@@ -1,6 +1,6 @@
 # THADDEUS TAGOE — Portfolio
 
-A next-generation, monochrome portfolio website for **Thaddeus Nii Teiko Tagoe** — Software Developer, Digital Forensic Analyst & AI Prompt Engineer. Full-stack with a complete admin panel and an embedded **AI agent** powered by a single OpenRouter key with automatic multi-model fallback.
+A next-generation, monochrome portfolio website for **Thaddeus Nii Teiko Tagoe** — Software Engineer, Full-stack & AI Engineer, Digital Forensic Analyst. Full-stack with a complete admin panel and an embedded **AI agent** powered by a single OpenRouter key with automatic multi-model fallback.
 
 ![stack](https://img.shields.io/badge/Next.js-15-black) ![stack](https://img.shields.io/badge/React-19-white) ![stack](https://img.shields.io/badge/Tailwind-v4-lightgrey) ![stack](https://img.shields.io/badge/AI-OpenRouter-blue)
 
@@ -9,13 +9,14 @@ A next-generation, monochrome portfolio website for **Thaddeus Nii Teiko Tagoe**
 ## ✨ What's inside
 
 - **Monochrome "2027" UI** — black/white/gray editorial design with glassmorphism, film grain, animated gradients, marquee ticker, cursor spotlight, and framer-motion reveals.
-- **Public site** — Hero, About, Experience & Education, Projects, Skills, Partnerships (University of Leeds · University of Ghana AISS Lab), Contact form, and footer.
+- **Public site** — Hero, About, Experience & Education, Projects, Skills, Partnerships (University of Leeds · University of Ghana AISS Lab), Achievements & programs (GitHub Developer Program, Pair Extraordinaire, Pull Shark ×2, YOLO), Contact form, and footer.
 - **AI agent (`/api/chat`)** — a floating "Thaddeus AI" chat that answers questions about Thaddeus:
   - **Live:** one `OPENROUTER_API_KEY` walks an automatic fallback chain — *OpenAI → Gemini → Claude → DeepSeek → Llama → free models → OpenRouter auto* — in groups of 3 (OpenRouter's limit).
   - **Offline:** falls back to a local knowledge base (editable in the admin panel) so the agent **always** responds.
   - Handles 401 (bad key), 402 (credit), model-list limits, timeouts and network failure gracefully.
-- **Admin panel (`/admin`)** — secure login (scrypt hashing, HMAC-signed cookies, rate limiting), dashboard analytics, live content editor, CRUD for projects / experience / education / skills / AI knowledge, inbox for contact messages + AI conversations, settings and a reset danger-zone.
+- **Admin panel (`/admin`)** — secure login (scrypt hashing, HMAC-signed cookies, rate limiting), dashboard analytics, live content editor, CRUD for projects / experience / education / skills / achievements / AI knowledge, inbox for contact messages + AI conversations, settings and a reset danger-zone.
 - **Data layer** — single-document JSON store (`./data/db.json`) with an **optional PostgreSQL mirror** for durability on Render.
+- **Content releases** — defaults live in `lib/cms.ts` and are versioned by `CONTENT_VERSION` in `lib/migrate.ts`. An install that already has data is migrated on boot: new projects, skills, achievements and copy are added, renamed entries are replaced, and anything edited in the admin panel is preserved.
 - **Render-ready** — `render.yaml` blueprint (web service + managed Postgres), Dockerfile, health checks, and a self-test suite.
 
 ---
@@ -63,10 +64,17 @@ app/            pages + API routes (public + admin)
 components/     UI (public site, AI chat widget, admin panel)
 lib/            openrouter.ts (fallback engine) · thaddeus.ts (AI persona)
                 · store.ts (data engine) · auth.ts · cms.ts (defaults)
+                · migrate.ts (content releases for existing installs)
 scripts/        start.cjs (production shim) · selftest.cjs
 render.yaml     Render blueprint (web + Postgres)
 Dockerfile      production container
 ```
+
+## 📝 Updating the content
+
+1. Edit the defaults in `lib/cms.ts` (copy, projects, experience, education, skills, achievements, AI knowledge).
+2. If existing installs should get the change, bump `CONTENT_VERSION` in `lib/migrate.ts` and add a step that lists the previous values of the entries you changed. Fields the site owner edited in the admin panel are never overwritten.
+3. `npm run typecheck && npm run build`, then deploy — the migration runs once on the next boot.
 
 ## 🔐 Admin default credentials
 

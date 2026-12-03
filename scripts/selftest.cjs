@@ -33,6 +33,9 @@ async function json(path, opts) {
     if (!Array.isArray(body.projects) || body.projects.length < 3) throw new Error("projects thin");
     if (!Array.isArray(body.experience)) throw new Error("experience missing");
     if (!Array.isArray(body.skills)) throw new Error("skills missing");
+    if (!Array.isArray(body.achievements) || body.achievements.length < 1) {
+      throw new Error("achievements missing");
+    }
   });
 
   await check("AI agent answers (offline fallback)", async () => {
@@ -60,6 +63,18 @@ async function json(path, opts) {
     });
     const t = (body.text || "").toLowerCase();
     if (!/loizou|leeds|boakye|ghana/.test(t)) throw new Error("partnership facts missing");
+  });
+
+  await check("AI agent mentions GitHub achievements", async () => {
+    const { body } = await json("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        messages: [{ role: "user", content: "What has Thaddeus achieved on GitHub?" }],
+      }),
+    });
+    const t = (body.text || "").toLowerCase();
+    if (!/developer program|pull shark|yolo|pair/.test(t)) throw new Error("achievement facts missing");
   });
 
   await check("contact form persists", async () => {
