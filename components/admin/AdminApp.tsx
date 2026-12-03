@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import {
+  Award,
   BarChart3,
   Bot,
   ExternalLink,
@@ -38,6 +39,7 @@ const TABS = [
   { id: "experience", label: "Experience", icon: ShieldCheck },
   { id: "education", label: "Education", icon: GraduationCap },
   { id: "skills", label: "Skills", icon: BarChart3 },
+  { id: "achievements", label: "Achievements", icon: Award },
   { id: "knowledge", label: "AI Knowledge", icon: Bot },
   { id: "inbox", label: "Inbox", icon: MessageSquare },
   { id: "settings", label: "Settings", icon: Settings },
@@ -235,6 +237,26 @@ export default function AdminApp() {
                 { key: "name", label: "Skill" },
                 { key: "category", label: "Category" },
                 { key: "level", label: "Level (0-100)", number: true },
+              ]}
+            />
+          )}
+          {tab === "achievements" && (
+            <ListEditor
+              title="Achievements"
+              items={data.achievements}
+              endpoint="/api/admin/achievements"
+              keyName="achievements"
+              save={save}
+              fields={[
+                { key: "title", label: "Title" },
+                { key: "issuer", label: "Issuer" },
+                { key: "kind", label: "Kind (Program, Achievement…)" },
+                { key: "description", label: "Description", textarea: true },
+                { key: "href", label: "Verification URL" },
+                {
+                  key: "icon",
+                  label: "Icon (code, users, git-merge, rocket, shield, star, terminal, award, trophy)",
+                },
               ]}
             />
           )}

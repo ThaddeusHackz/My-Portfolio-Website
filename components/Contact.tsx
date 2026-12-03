@@ -44,7 +44,7 @@ export default function Contact({ content }: { content: SiteContent }) {
   ];
 
   return (
-    <Section id="contact" index="06 /" kicker="Contact" title={content.contactTitle} body={content.contactBody}>
+    <Section id="contact" index="07 /" kicker="Contact" title={content.contactTitle} body={content.contactBody}>
       <div className="grid gap-8 lg:grid-cols-[1fr_1.3fr]">
         <Reveal>
           <div className="flex h-full flex-col gap-3">

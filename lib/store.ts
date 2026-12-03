@@ -7,6 +7,7 @@ import { join } from "path";
 import { randomBytes, scryptSync, timingSafeEqual } from "crypto";
 import { adminEmail, adminName, adminPassword } from "./env";
 import {
+  DEFAULT_ACHIEVEMENTS,
   DEFAULT_CONTENT,
   DEFAULT_EDUCATION,
   DEFAULT_EXPERIENCE,
@@ -14,6 +15,7 @@ import {
   DEFAULT_PROJECTS,
   DEFAULT_SKILLS,
 } from "./cms";
+import { CONTENT_VERSION, migrate } from "./migrate";
 import { loadPgSnapshot, savePgSnapshot } from "./pg-store";
 import type { Database, AdminUser } from "./types";
 
@@ -45,11 +47,13 @@ function seedAdmin(): AdminUser {
 
 function emptyDb(): Database {
   return {
+    schemaVersion: CONTENT_VERSION,
     content: { ...DEFAULT_CONTENT },
     projects: DEFAULT_PROJECTS.map((p) => ({ ...p })),
     experience: DEFAULT_EXPERIENCE.map((e) => ({ ...e })),
     education: DEFAULT_EDUCATION.map((e) => ({ ...e })),
     skills: DEFAULT_SKILLS.map((s) => ({ ...s })),
+    achievements: DEFAULT_ACHIEVEMENTS.map((a) => ({ ...a })),
     knowledge: DEFAULT_KNOWLEDGE.map((k) => ({ ...k })),
     chats: [],
     messages: [],
@@ -68,25 +72,38 @@ function emptyDb(): Database {
 
 let cache: Database | null = null;
 
+/** Fill gaps in a stored document with current defaults (no migration here). */
+function normalize(raw: Partial<Database>): Database {
+  const base = emptyDb();
+  return {
+    ...base,
+    ...raw,
+    // Documents written before versioning existed are release 1, so keep the
+    // stored version (or 1) here — migrate() must still see it as outdated.
+    schemaVersion: Number.isFinite(raw.schemaVersion) ? Number(raw.schemaVersion) : 1,
+    content: { ...base.content, ...(raw.content || {}) },
+    projects: raw.projects?.length ? raw.projects : base.projects,
+    experience: raw.experience?.length ? raw.experience : base.experience,
+    education: raw.education?.length ? raw.education : base.education,
+    skills: raw.skills?.length ? raw.skills : base.skills,
+    achievements: raw.achievements?.length ? raw.achievements : base.achievements,
+    knowledge: raw.knowledge?.length ? raw.knowledge : base.knowledge,
+    analytics: { ...base.analytics, ...(raw.analytics || {}) },
+    admins: raw.admins?.length ? raw.admins : [seedAdmin()],
+    activity: raw.activity || [],
+  };
+}
+
 function load(): Database {
   if (cache) return cache;
   try {
     if (existsSync(DB_PATH)) {
-      const raw = JSON.parse(readFileSync(DB_PATH, "utf8")) as Database;
-      const base = emptyDb();
-      cache = {
-        ...base,
-        ...raw,
-        content: { ...base.content, ...(raw.content || {}) },
-        projects: raw.projects?.length ? raw.projects : base.projects,
-        experience: raw.experience?.length ? raw.experience : base.experience,
-        education: raw.education?.length ? raw.education : base.education,
-        skills: raw.skills?.length ? raw.skills : base.skills,
-        knowledge: raw.knowledge?.length ? raw.knowledge : base.knowledge,
-        analytics: { ...base.analytics, ...(raw.analytics || {}) },
-        admins: raw.admins?.length ? raw.admins : [seedAdmin()],
-        activity: raw.activity || [],
-      };
+      const raw = JSON.parse(readFileSync(DB_PATH, "utf8")) as Partial<Database>;
+      cache = normalize(raw);
+      if (migrate(cache)) {
+        console.log(`[store] content migrated to release ${CONTENT_VERSION}`);
+        persist(cache);
+      }
       return cache;
     }
   } catch (err) {
@@ -113,11 +130,16 @@ export async function hydrateFromPostgres() {
     if (existsSync(DB_PATH)) return;
     const raw = await loadPgSnapshot();
     if (!raw || typeof raw !== "object") return;
-    const body = raw as unknown as Database;
+    const body = raw as unknown as Partial<Database>;
     if (!body || typeof body.content !== "object") return;
-    cache = { ...emptyDb(), ...body };
+    cache = normalize(body);
+    const migrated = migrate(cache);
     persist(cache);
-    console.log("[store] hydrated document from PostgreSQL");
+    console.log(
+      migrated
+        ? `[store] hydrated document from PostgreSQL and migrated it to release ${CONTENT_VERSION}`
+        : "[store] hydrated document from PostgreSQL",
+    );
   } catch (err) {
     console.warn("[store] hydration failed:", (err as Error).message);
   }

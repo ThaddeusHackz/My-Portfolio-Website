@@ -12,6 +12,7 @@ export function GET() {
     experience: db.experience,
     education: db.education,
     skills: db.skills,
+    achievements: db.achievements,
     openrouter: openRouterConfigured(),
   });
 }

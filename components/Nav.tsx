@@ -9,6 +9,7 @@ const LINKS = [
   { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Work" },
   { href: "#skills", label: "Stack" },
+  { href: "#achievements", label: "Achievements", wide: true },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -45,7 +46,11 @@ export default function Nav({ brand }: { brand: string }) {
             <a
               key={l.href}
               href={l.href}
-              className="link-underline rounded-full px-4 py-2 text-sm text-[#c7c7cd] transition hover:text-white"
+              className={cn(
+                "link-underline rounded-full px-4 py-2 text-sm text-[#c7c7cd] transition hover:text-white",
+                // the longer labels only fit once the bar is wide enough
+                l.wide && "hidden lg:inline-block",
+              )}
             >
               {l.label}
             </a>

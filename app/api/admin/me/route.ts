@@ -18,6 +18,7 @@ export function GET(req: Request) {
     experience: db.experience,
     education: db.education,
     skills: db.skills,
+    achievements: db.achievements,
     knowledge: db.knowledge,
     chats: db.chats.slice(0, 100),
     messages: db.messages.slice(0, 200),

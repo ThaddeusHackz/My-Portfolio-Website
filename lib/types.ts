@@ -50,6 +50,16 @@ export interface Skill {
   level: number; // 0-100
 }
 
+export interface AchievementItem {
+  id: string;
+  title: string;
+  issuer: string;
+  kind: string;
+  description: string;
+  href: string;
+  icon: string;
+}
+
 export interface KnowledgeItem {
   id: string;
   topic: string;
@@ -114,6 +124,7 @@ export interface SiteContent {
   heroPrimary: string;
   heroSecondary: string;
   heroStatus: string;
+  heroStats: string; // one "value | label" pair per line
   aboutTitle: string;
   aboutBody: string;
   aboutFacts: string;
@@ -122,6 +133,8 @@ export interface SiteContent {
   skillsTitle: string;
   skillsBody: string;
   experienceTitle: string;
+  achievementsTitle: string;
+  achievementsBody: string;
   contactTitle: string;
   contactBody: string;
   footerBlurb: string;
@@ -133,11 +146,14 @@ export interface SiteContent {
 }
 
 export interface Database {
+  /** Content release the stored document was last migrated to (see lib/migrate.ts). */
+  schemaVersion: number;
   content: SiteContent;
   projects: Project[];
   experience: ExperienceItem[];
   education: EducationItem[];
   skills: Skill[];
+  achievements: AchievementItem[];
   knowledge: KnowledgeItem[];
   chats: ChatSession[];
   messages: ContactMessage[];
