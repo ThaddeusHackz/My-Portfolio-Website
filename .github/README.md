@@ -1,13 +1,25 @@
-![Portfolio](https://img.shields.io/badge/THADDEUS_TAGOE-PORTFOLIO-5556D8?style=for-the-badge)
+![Portfolio](https://img.shields.io/badge/Thaddeus_Tagoe-Portfolio-50515c?style=for-the-badge)
 
-# Thaddeus Nii Teiko Tagoe
+# Thaddeus Nii Teiko Tagoe · Portfolio
 
-The TypeScript source for my monochrome portfolio. [Visit the site](https://thaddeus-porfolio.onrender.com) · [Run locally and review the file structure](../README.md)
+A monochrome portfolio built with Next.js, TypeScript and Framer Motion. The public site presents selected engineering work; the administration panel manages the content behind it.
+
+[Visit the portfolio](https://thaddeus-porfolio.onrender.com) · [Content and configuration guide](../README.md) · [Deployment](../DEPLOYMENT.md) · [MIT](../LICENSE)
+
+## Run a local preview
+
+```sh
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+Open [localhost:3000](http://localhost:3000). Start with [routes](../app), [components](../components) and [shared logic](../lib). Run `npm run typecheck` and `npm run selftest` after changes.
 
 ## From portfolio to source
 
-- [ZonderTech Racing](https://github.com/ThaddeusHackz/ZONDERTECHRACING-GAME) — handling and real-time 3D.
-- [WORLDGPZ](https://github.com/ThaddeusHackz/worldgpz) — maps and public data.
+- [ZonderTech Racing](https://github.com/ThaddeusHackz/ZONDERTECHRACING-GAME) — vehicle handling and real-time 3D.
+- [WORLDGPZ](https://github.com/ThaddeusHackz/worldgpz) — mapping public data.
 - [ANTICODEX](https://github.com/ThaddeusHackz/ANTICODEX) — desktop AI tools.
 
-For a design review, try navigating the site with just the keyboard. Flag any point where the active link is hard to distinguish.
+**Design review:** navigate from the first project to its source using only the keyboard. Repeat at mobile width with reduced motion enabled. Flag any lost focus, clipped label or transition that hides a link.
