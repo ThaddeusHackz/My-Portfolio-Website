@@ -1,3 +1,9 @@
+<p align="center"><img src="docs/readme/banner.svg" alt="THADDEUS TAGOE. Software, AI and forensic engineering." width="100%"></p>
+
+<p align="center"><a href="https://thaddeus-porfolio.onrender.com"><b>Open the live site</b></a></p>
+
+<p align="center"><a href="https://thaddeus-porfolio.onrender.com"><img src="docs/readme/preview.gif" alt="THADDEUS TAGOE interface in motion" width="85%"></a></p>
+
 # THADDEUS TAGOE — Portfolio
 
 A next-generation, monochrome portfolio website for **Thaddeus Nii Teiko Tagoe** — Software Engineer, Full-stack & AI Engineer, Digital Forensic Analyst. Full-stack with a complete admin panel and an embedded **AI agent** powered by a single OpenRouter key with automatic multi-model fallback.
