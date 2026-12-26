@@ -1,3 +1,4 @@
+import SignatureMotion from '../components/SignatureMotion';
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
 import { Toaster } from "sonner";
@@ -57,7 +58,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body>
-        {children}
+        <SignatureMotion />{children}
         <Toaster
           position="bottom-right"
           toastOptions={{
